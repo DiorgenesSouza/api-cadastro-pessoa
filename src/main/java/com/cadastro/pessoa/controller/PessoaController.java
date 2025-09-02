@@ -1,0 +1,39 @@
+package com.cadastro.pessoa.controller;
+import com.cadastro.pessoa.entity.Pessoa;
+import com.cadastro.pessoa.service.PessoaService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/pessoas")
+public class PessoaController {
+
+    private final PessoaService pessoaService;
+
+    public PessoaController(PessoaService pessoaService) {
+        this.pessoaService = pessoaService;
+    }
+
+    @PostMapping
+    public Pessoa salvar(@RequestBody Pessoa pessoa) {
+        return pessoaService.salvar(pessoa);
+    }
+
+    @GetMapping
+    public List<Pessoa> listarTodas() {
+        return pessoaService.listarTodas();
+    }
+
+    @GetMapping("/{id}")
+    public Pessoa buscarPorId(@PathVariable Long id) {
+        return pessoaService.buscarPorId(id);
+    }
+
+    @PostMapping("/{id1}/vinculo/{id2}")
+    public Pessoa criarVinculo(@PathVariable Long id1,
+                               @PathVariable Long id2,
+                               @RequestParam String tipo) {
+        return pessoaService.criarVinculo(id1, id2, tipo);
+    }
+}
